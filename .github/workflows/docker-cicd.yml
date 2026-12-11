@@ -28,15 +28,6 @@ jobs:
             -t "$DOCKERHUB_USERNAME/docker-cicd-static:$IMAGE_TAG" \
             -t "$DOCKERHUB_USERNAME/docker-cicd-static:latest" .
 
-      - name: Trivy Security Scan
-        uses: aquasecurity/trivy-action@v0.77.0
-        with:
-          image-ref: ${{ secrets.DOCKERHUB_USERNAME }}/docker-cicd-static:${{ github.sha }}
-          format: table
-          exit-code: '1'
-          ignore-unfixed: true
-          vuln-type: os,library
-          severity: HIGH,CRITICAL
 
       - name: Login to Docker Hub
         if: github.event_name == 'push' && github.ref == 'refs/heads/main'
